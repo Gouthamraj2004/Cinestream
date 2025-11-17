@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
+const BASE_URL = 'https://cinestream-backend-qznj.onrender.com';
+
 const initialState = {
   title: '',
   type: 'movie',
@@ -27,7 +29,7 @@ const AddMovie = ({ onAdd, showToast }) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/movies', movie);
+      await axios.post(`${BASE_URL}/api/movies`, movie);
       if (showToast) showToast("Movie added!");
       setMovie(initialState);
       if (onAdd) onAdd();

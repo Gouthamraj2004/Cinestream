@@ -3,6 +3,8 @@ import axios from 'axios';
 import '../App.css';
 import MovieModal from './MovieModal';
 
+const BASE_URL = 'https://cinestream-backend-qznj.onrender.com';
+
 const genres = [
   "Romance", "Comedy", "Thriller", "Action", "Horror", "Sci-Fi", "Crime", "Adventure", "Drama",
   "Mystery", "Fantasy", "War"
@@ -21,7 +23,7 @@ const MovieList = ({ showToast }) => {
   });
 
   const fetchMovies = () => {
-    axios.get('http://localhost:5000/api/movies')
+    axios.get(`${BASE_URL}/api/movies`)
       .then((response) => setMovies(response.data))
       .catch((err) => console.error(err));
   };
@@ -54,7 +56,7 @@ const MovieList = ({ showToast }) => {
   };
 
   const editMovie = (editData) => {
-    axios.put(`http://localhost:5000/api/movies/${editData._id}`, editData)
+    axios.put(`${BASE_URL}/api/movies/${editData._id}`, editData)
       .then(() => {
         fetchMovies();
         setSelected(editData);
@@ -67,7 +69,7 @@ const MovieList = ({ showToast }) => {
 
   const deleteMovie = (id) => {
     if (!window.confirm('Are you sure you want to delete this movie?')) return;
-    axios.delete(`http://localhost:5000/api/movies/${id}`)
+    axios.delete(`${BASE_URL}/api/movies/${id}`)
       .then(() => {
         fetchMovies();
         setSelected(null);
